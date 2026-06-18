@@ -42,7 +42,7 @@ defmodule Z64.MixProject do
   defp deps do
     [
       {:zigler, "~> 0.16.0", runtime: false},
-      {:ex_doc, "~> 0.31", only: :dev, runtime: false}
+      {:ex_doc, "~> 0.31", runtime: false}
     ]
   end
 end
