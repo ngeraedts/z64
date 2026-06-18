@@ -7,7 +7,27 @@ defmodule Z64.MixProject do
       version: "0.1.0",
       elixir: "~> 1.20",
       start_permanent: Mix.env() == :prod,
-      deps: deps()
+      description: description(),
+      package: package(),
+      deps: deps(),
+      name: "Z64",
+      source_url: "https://github.com/ngeraedts/z64"
+    ]
+  end
+
+  defp description do
+    """
+    A high-performance Elixir library for parsing and extracting ZIP archives,
+    with native support for PKWARE's Deflate64 (Compression Method 9) decompression algorithm.
+    """
+  end
+
+  defp package do
+    [
+      name: "z64",
+      files: ~w(lib c_src priv .formatter.exs mix.exs README* LICENSE*),
+      licenses: ["MIT", "Zlib"],
+      links: %{"GitHub" => "https://github.com/ngeraedts/z64"}
     ]
   end
 
@@ -21,9 +41,8 @@ defmodule Z64.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
-      {:zigler, "~> 0.16.0", runtime: false}
-      # {:dep_from_hexpm, "~> 0.3.0"},
-      # {:dep_from_git, git: "https://github.com/elixir-lang/my_dep.git", tag: "0.1.0"}
+      {:zigler, "~> 0.16.0", runtime: false},
+      {:ex_doc, "~> 0.31", only: :dev, runtime: false}
     ]
   end
 end
